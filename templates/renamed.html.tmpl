@@ -1,0 +1,17 @@
+{{ define "title" }}Lintian Tag: {{ .PrevName }}{{ end }}
+
+{{ define "description" }}The lintian tag {{ .PrevName }} has been renamed to {{ .Name }}{{ end }}
+
+{{ define "page" }}tags/{{ .PrevName }}.html{{ end }}
+
+{{ define "content" }}
+    <h1>
+      <code class="{{ .Visibility }}{{ if .Experimental }} experimental{{ end }}">
+        {{ .PrevName }}
+      </code>
+    </h1>
+    <p>
+      This tag has been renamed to
+      <a href="{{ .Root }}tags/{{ .Name }}.html"><code>{{ .Name }}</code></a>.
+    </p>
+{{ end }}

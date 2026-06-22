@@ -1,0 +1,7 @@
+const datalist = document.getElementById("lintian-tags-datalist")
+const taglist = {{ printf "%s" .TagListJSON }}
+for (const tag of taglist) {
+	let option = document.createElement('option');
+	option.value = tag;
+	datalist.appendChild(option);
+}
